@@ -2,6 +2,7 @@ import { useState, useEffect, type ReactNode } from 'react';
 import { Menu, X } from 'lucide-react';
 import {
   SITE_INFO,
+  BRAND_ASSETS,
   FOOTER_EXPERTISE_LINKS,
   type PageRoute,
 } from '../data/siteContent';
@@ -64,19 +65,14 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
           <button
             type="button"
             onClick={() => handleNavClick('accueil')}
-            className="flex items-center gap-2.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded cursor-pointer shrink-0"
+            aria-label={`${SITE_INFO.brand} — Retour à l'accueil`}
+            className="flex items-center text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded cursor-pointer shrink-0"
           >
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded bg-[#F3F4F6] text-[#0B1F3A] font-headline font-semibold text-[18px] leading-none shrink-0">
-              {SITE_INFO.initials}
-            </span>
-            <span className="flex flex-col">
-              <span className="font-title text-[17px] leading-5 font-semibold text-white whitespace-nowrap">
-                {SITE_INFO.brand}
-              </span>
-              <span className="hidden sm:block text-[12px] leading-4 font-medium text-[#DCE6F4] whitespace-nowrap">
-                {SITE_INFO.owner} · {SITE_INFO.role}
-              </span>
-            </span>
+            <img
+              src={BRAND_ASSETS.logoHorizontal}
+              alt={`${SITE_INFO.brand} — Comptabilité & Gestion`}
+              className="h-10 sm:h-12 w-auto object-contain shrink-0"
+            />
           </button>
 
           <nav
@@ -176,10 +172,12 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
       <footer className="bg-gradient-to-br from-[#071529] via-[#0B1F3A] to-[#143159] text-white py-12 border-t border-white/15">
         <div className="max-w-6xl mx-auto px-6 flex flex-col gap-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="flex flex-col gap-2.5">
-              <span className="font-title text-[20px] leading-7 font-semibold text-white">
-                {SITE_INFO.brand}
-              </span>
+            <div className="flex flex-col gap-3">
+              <img
+                src={BRAND_ASSETS.logoHorizontal}
+                alt={`${SITE_INFO.brand} — Comptabilité & Gestion`}
+                className="h-12 w-auto object-contain self-start"
+              />
               <p className="font-body text-[14px] leading-5 text-[#DCE6F4] text-pretty">
                 {SITE_INFO.owner} — Comptable à {SITE_INFO.location}. Vos
                 documents et vos chiffres restent strictement confidentiels.

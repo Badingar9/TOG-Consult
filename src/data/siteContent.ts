@@ -78,6 +78,13 @@ export const GENERATED_IMAGES = {
   servicesDesk: '/src/assets/images/services_desk_1797626894492.jpg',
 } as const;
 
+export const BRAND_ASSETS = {
+  logoHorizontal: '/assets/tog-logo-horizontal.png',
+  logoMark: '/assets/tog-logo-mark.png',
+  logoOriginal: '/assets/aistudio/logo_2b42243f.jpeg',
+  favicon: '/assets/tog-favicon.png',
+} as const;
+
 export function buildWhatsAppUrl(message?: string): string {
   const text = encodeURIComponent(message || SITE_INFO.defaultWhatsappMessage);
   return `https://wa.me/${SITE_INFO.whatsappNumber}?text=${text}`;

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { FileSpreadsheet } from 'lucide-react';
+import { BRAND_ASSETS } from '../data/siteContent';
 
 interface SafeImageProps {
   src: string;
@@ -27,10 +27,15 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#071529] via-[#0B1F3A] to-[#143159] text-[#DCE6F4] p-6 ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#071529] via-[#0B1F3A] to-[#143159] text-[#DCE6F4] p-6 gap-2 ${className}`}
       >
-        <FileSpreadsheet className="w-8 h-8 opacity-60 mb-2" aria-hidden="true" />
-        <span className="font-headline font-semibold text-lg tracking-wide opacity-85">
+        <img
+          src={BRAND_ASSETS.logoMark}
+          alt=""
+          aria-hidden="true"
+          className="w-12 h-12 object-contain opacity-90"
+        />
+        <span className="font-headline font-semibold text-base tracking-wide opacity-90">
           {fallbackTitle}
         </span>
       </div>

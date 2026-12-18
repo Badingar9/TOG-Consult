@@ -15,7 +15,11 @@ import {
   ArrowRight,
   AlertCircle,
 } from 'lucide-react';
-import { buildWhatsAppUrl, type PageRoute } from '../data/siteContent';
+import {
+  BRAND_ASSETS,
+  buildWhatsAppUrl,
+  type PageRoute,
+} from '../data/siteContent';
 
 interface ChatMessage {
   id: string;
@@ -282,8 +286,12 @@ export function AiAssistantWidget({ onNavigate }: AiAssistantWidgetProps) {
           {/* Header */}
           <div className="bg-gradient-to-r from-[#071529] via-[#0B1F3A] to-[#143159] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 border border-white/15 shrink-0">
-                <Sparkles className="w-4 h-4 text-[#DCE6F4]" aria-hidden="true" />
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#071529]/80 border border-white/15 p-1 shrink-0">
+                <img
+                  src={BRAND_ASSETS.logoMark}
+                  alt="TOG Consult"
+                  className="w-full h-full object-contain"
+                />
               </span>
               <div className="flex flex-col min-w-0">
                 <h2 className="font-title text-[15px] leading-5 font-semibold text-white truncate">

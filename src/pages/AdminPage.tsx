@@ -65,6 +65,7 @@ import {
 } from '../lib/firestoreService';
 import {
   GENERATED_IMAGES,
+  BRAND_ASSETS,
   type PageRoute,
 } from '../data/siteContent';
 import { ArticleBody } from '../components/ArticleBody';
@@ -554,6 +555,13 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     return (
       <section className="min-h-[70vh] bg-[#FAFAFA] py-16 px-6 flex items-center justify-center">
         <div className="max-w-md w-full bg-white border border-[#E5E7EB] rounded-xl p-8 md:p-10 flex flex-col gap-6">
+          <div className="bg-gradient-to-r from-[#071529] via-[#0B1F3A] to-[#143159] rounded-lg px-4 py-3.5 flex items-center justify-center">
+            <img
+              src={BRAND_ASSETS.logoHorizontal}
+              alt="TOG Consult — Comptabilité & Gestion"
+              className="h-11 w-auto object-contain"
+            />
+          </div>
           <div className="flex flex-col gap-2">
             <span className="font-label text-[12px] font-semibold uppercase tracking-[0.8px] text-[#0B1F3A]">
               Espace administration
