@@ -1,0 +1,210 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator account record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified administrator email address."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Administrator display name."
+        }
+      },
+      "required": ["email"]
+    },
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "Client quote request submitted via the public contact form.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Full name of the requester."
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Company, NGO, or organization name (optional)."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Contact email address (optional if phone is provided)."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Contact phone or WhatsApp number (optional if email is provided)."
+        },
+        "sector": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Organization type."
+        },
+        "service": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Requested accounting or advisory service."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 3000,
+          "description": "Detailed description of the client need."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["nouveau", "en_cours", "traite", "archive"],
+          "description": "Processing status managed by the administrator."
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Internal follow-up notes written by the administrator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "fullName",
+        "organization",
+        "email",
+        "phone",
+        "sector",
+        "service",
+        "message",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Editorial blog article authored and published by the administrator.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Article headline."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "URL-friendly slug."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Article topic category."
+        },
+        "targetAudience": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Target audience for the article (e.g., PME et commerces, ONG et projets)."
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 420,
+          "description": "Short summary displayed on the blog index."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 25000,
+          "description": "Full article text structured with paragraphs and ## subheadings."
+        },
+        "coverImageUrl": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Cover image URL (https://, local /src/assets/images/ asset, or compressed data:image/jpeg|png|webp base64)."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Author display name."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the creating administrator."
+        },
+        "readTimeMinutes": {
+          "type": "integer",
+          "description": "Estimated reading time in minutes (1 to 60)."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the article is publicly visible on the blog page."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "title",
+        "slug",
+        "category",
+        "targetAudience",
+        "excerpt",
+        "content",
+        "coverImageUrl",
+        "authorName",
+        "authorId",
+        "readTimeMinutes",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Registry of trusted admin UIDs (managed strictly via Firebase console)."
+    },
+    "/quoteRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/QuoteRequest" },
+      "description": "Publicly submittable quote requests; readable, updatable, and deletable exclusively by verified admins."
+    },
+    "/blogPosts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Blog articles; publicly readable when published == true, fully managed by verified admins."
+    }
+  }
+}

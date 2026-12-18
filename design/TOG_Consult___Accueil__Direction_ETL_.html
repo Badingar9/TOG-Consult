@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOG Consult — Accueil (Direction ETL) | Togyanouba Baringaye</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2bab0f7c0fb76f21===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#9CA3AF',
+        'whatsapp': '#0B1F3A',
+        'success': '#1B6847',
+        'warning': '#956715',
+        'error': '#BA1A1A',
+        'light-primary': '#0B1F3A',
+        'light-primary-deep': '#071529',
+        'light-primary-elevated': '#143159',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE6F4',
+        'light-on-primary-container': '#08172C',
+        'light-secondary': '#4B5563',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F4F6',
+        'light-on-secondary-container': '#1F2937',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#111827',
+        'light-surface': '#FAFAFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F5',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E2E5E9',
+        'light-on-surface': '#111827',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Utility Bar (ETL Reference) -->
+    <div class="bg-gradient-to-r from-light-primary-deep via-light-primary to-light-primary-elevated text-light-primary-container border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm text-light-primary-container" data-design-text-token="label-sm">N&#39;Djamena, Tchad · Référentiel OHADA &amp; E-Tax</span>
+        <div class="hidden sm:flex items-center gap-gutter-lg">
+          <a href="tel:+23568131748" class="font-label text-label-sm text-light-primary-container hover:text-light-on-primary tabular-nums" data-design-text-token="label-sm">(235) 68 13 17 48</a>
+          <a href="mailto:toguy.baringaye@gmail.com" class="font-label text-label-sm text-light-primary-container hover:text-light-on-primary" data-design-text-token="label-sm">toguy.baringaye@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deep-Blue Gradient Corporate Header -->
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-light-primary-deep via-light-primary to-light-primary-elevated text-light-on-primary border-b border-white/15">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary rounded">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-secondary-container text-light-primary font-headline text-title-lg" data-design-text-token="title-lg">TC</span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">TOG Consult</span>
+            <span class="hidden sm:block font-label text-label-sm text-light-primary-container" data-design-text-token="label-sm">Togyanouba Baringaye · Comptable</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#top" class="font-label text-label-lg text-light-on-primary underline underline-offset-4" data-design-text-token="label-lg">Accueil</a>
+          <a href="../services/Services.html" class="font-label text-label-lg text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Services</a>
+          <a href="../a-propos/APropos.html" class="font-label text-label-lg text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">À propos</a>
+          <a href="../contact/Contact.html" class="font-label text-label-lg text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="https://wa.me/23568131748?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20votre%20site.%20J%27aimerais%20discuter%20de%20mon%20besoin." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-md sm:px-gutter-lg py-gutter-sm sm:py-gutter-md rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span class="sm:hidden font-label text-label-md" data-design-text-token="label-md">WhatsApp</span>
+            <span class="hidden sm:inline font-label text-label-lg" data-design-text-token="label-lg">Écrire sur WhatsApp</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded bg-white/10 text-light-on-primary border border-white/20 transition-colors duration-state-change ease-state-change hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" hidden class="md:hidden bg-light-primary-deep border-t border-white/15 px-page-margin py-gutter-md">
+        <nav aria-label="Navigation mobile" class="flex flex-col gap-gutter-sm">
+          <a href="#top" class="py-gutter-sm font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">Accueil</a>
+          <a href="../services/Services.html" class="py-gutter-sm font-label text-label-lg text-light-primary-container" data-design-text-token="label-lg">Services</a>
+          <a href="../a-propos/APropos.html" class="py-gutter-sm font-label text-label-lg text-light-primary-container" data-design-text-token="label-lg">À propos</a>
+          <a href="../contact/Contact.html" class="py-gutter-sm font-label text-label-lg text-light-primary-container" data-design-text-token="label-lg">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Section 1: Full-Bleed Editorial Hero (ETL Reference) -->
+      <section class="relative overflow-hidden bg-light-primary-deep text-light-on-primary min-h-[520px] md:min-h-[580px] flex items-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEzsNGjJejRRfWydv_oo-y3GpFCiWGOBbU709TJKU8uotIOyjzd6jLM7lrP3lF-CBBbdwtgbkiE0hZLYoy2s08u4tLR7u64jPbTy6PPpgvwsdnNwTFOJtDRSfMUW--j_e-FHmlRnZjIdlcySgdSvlfDD6BAXZTxijvfWv7GWmXx1LNJppjPQh2RbbFFf854xM_pBRooIIsyIzpMTAu9MVTx_ZMYmx1Qj7f37WS1PKJnjqgLTUp6fVZeg" alt="Espace de travail comptable sobre et ordonné" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="c9ef6f43dbb40d76===../../images/hero_editorial.jpg">
+        <div class="absolute inset-0 bg-gradient-to-r from-light-primary-deep/95 via-light-primary/85 to-light-primary-elevated/70" aria-hidden="true"></div>
+
+        <div class="relative z-10 w-full max-w-6xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="max-w-2xl flex flex-col gap-gutter-lg">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary-container" data-design-text-token="label-sm">Comptabilité · Paie · DSF · Audit · N&#39;Djamena</span>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">Des comptes fiables, des déclarations dans les délais.</h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-primary-container text-pretty">Comptabilité, paie, DSF et suivi de gestion pour les entreprises et organisations de N&#39;Djamena. Je suis Togyanouba Baringaye, comptable spécialiste des logiciels Sage.</p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md pt-gutter-xs">
+              <a href="../contact/Contact.html" class="inline-flex items-center justify-center gap-gutter-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-lg py-gutter-md rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary">
+                <span data-design-text-token="label-lg">Parler de votre besoin</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="https://wa.me/23568131748?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20votre%20site.%20J%27aimerais%20discuter%20de%20mon%20besoin." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm bg-transparent text-light-on-primary border border-white/40 px-gutter-lg py-gutter-md rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Écrire sur WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Asymmetric Editorial Services Index (ETL "Nos métiers" layout) -->
+      <section id="services" class="py-section-sm md:py-section-lg bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md lg:sticky lg:top-28">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Mes services</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Six expertises, un même niveau d&#39;exigence.</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Un accompagnement comptable adapté à votre structure, de la tenue courante sur Sage jusqu&#39;à la clôture annuelle et la préparation aux audits.</p>
+            <div class="pt-gutter-sm">
+              <a href="../services/Services.html" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-primary border border-light-primary px-gutter-lg py-gutter-sm rounded font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-md">Tous mes services</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col divide-y divide-light-outline-variant border-y border-light-outline-variant">
+            <a href="../services/Services.html#comptabilite" class="group py-gutter-lg flex items-start justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest px-gutter-md rounded">
+              <div class="flex items-start gap-gutter-md">
+                <span class="font-label text-label-md text-light-primary tabular-nums pt-1" data-design-text-token="label-md">01</span>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Comptabilité sur Sage</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Saisie des écritures, suivi des comptes tiers, rapprochements bancaires, caisse et états périodiques.</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-outline group-hover:text-light-primary shrink-0 pt-1" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="../services/Services.html#paie" class="group py-gutter-lg flex items-start justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest px-gutter-md rounded">
+              <div class="flex items-start gap-gutter-md">
+                <span class="font-label text-label-md text-light-primary tabular-nums pt-1" data-design-text-token="label-md">02</span>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Paie et déclarations sociales</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Bulletins de paie, états de paie et déclarations sociales préparés dans les délais avec Sage Paie.</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-outline group-hover:text-light-primary shrink-0 pt-1" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="../services/Services.html#gestion-commerciale" class="group py-gutter-lg flex items-start justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest px-gutter-md rounded">
+              <div class="flex items-start gap-gutter-md">
+                <span class="font-label text-label-md text-light-primary tabular-nums pt-1" data-design-text-token="label-md">03</span>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Gestion commerciale</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Paramétrage de Sage Gestion commerciale, facturation, achats et contrôle des stocks.</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-outline group-hover:text-light-primary shrink-0 pt-1" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="../services/Services.html#dsf" class="group py-gutter-lg flex items-start justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest px-gutter-md rounded">
+              <div class="flex items-start gap-gutter-md">
+                <span class="font-label text-label-md text-light-primary tabular-nums pt-1" data-design-text-token="label-md">04</span>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">États financiers et DSF</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">États financiers de fin d&#39;exercice, établissement de la DSF et déclarations sur E-Tax.</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-outline group-hover:text-light-primary shrink-0 pt-1" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="../services/Services.html#projets-ong" class="group py-gutter-lg flex items-start justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest px-gutter-md rounded">
+              <div class="flex items-start gap-gutter-md">
+                <span class="font-label text-label-md text-light-primary tabular-nums pt-1" data-design-text-token="label-md">05</span>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Appui aux projets et ONG</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Suivi budgétaire, analyse des écarts, rapports financiers périodiques et conformité des pièces.</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-outline group-hover:text-light-primary shrink-0 pt-1" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="../services/Services.html#audit" class="group py-gutter-lg flex items-start justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest px-gutter-md rounded">
+              <div class="flex items-start gap-gutter-md">
+                <span class="font-label text-label-md text-light-primary tabular-nums pt-1" data-design-text-token="label-md">06</span>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Audit et préparation d&#39;audit</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Revue des comptes, contrôle interne et constitution des dossiers pour audits internes ou bailleurs.</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-outline group-hover:text-light-primary shrink-0 pt-1" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 3: Deep-Blue Gradient Engagements & Confidentiality Statement (ETL Dark Band) -->
+      <section class="py-section-sm md:py-section-lg bg-gradient-to-br from-light-primary-deep via-light-primary to-light-primary-elevated text-light-on-primary">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary-container" data-design-text-token="label-sm">Mes engagements</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">Des comptes contrôlés, prêts pour vos décisions.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg border-t border-white/15 pt-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary-container tabular-nums" data-design-text-token="label-sm">01 · FIABILITÉ</span>
+              <h3 class="font-title text-title-lg text-light-on-primary" data-design-text-token="title-lg">Rapprochement pièce par pièce</h3>
+              <p class="font-body text-body-md text-light-primary-container text-pretty" data-design-text-token="body-md">Vos chiffres sont contrôlés, rapprochés et vérifiables, pièce par pièce.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm md:border-l md:border-white/15 md:pl-gutter-lg">
+              <span class="font-label text-label-sm text-light-primary-container tabular-nums" data-design-text-token="label-sm">02 · CONFORMITÉ</span>
+              <h3 class="font-title text-title-lg text-light-on-primary" data-design-text-token="title-lg">Échéances tenues</h3>
+              <p class="font-body text-body-md text-light-primary-container text-pretty" data-design-text-token="body-md">Vos déclarations fiscales et sociales sont préparées dans les délais, sans stress.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm md:border-l md:border-white/15 md:pl-gutter-lg">
+              <span class="font-label text-label-sm text-light-primary-container tabular-nums" data-design-text-token="label-sm">03 · CLARTÉ</span>
+              <h3 class="font-title text-title-lg text-light-on-primary" data-design-text-token="title-lg">Lecture simple</h3>
+              <p class="font-body text-body-md text-light-primary-container text-pretty" data-design-text-token="body-md">Vous comprenez votre situation financière et vous pouvez décider en confiance.</p>
+            </div>
+          </div>
+
+          <!-- Confidentiality Statement Panel -->
+          <div class="bg-white/5 border border-white/15 rounded-xl p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <h3 class="font-headline text-headline-md text-light-on-primary text-balance" data-design-text-token="headline-md">Vos données restent confidentielles.</h3>
+              <p class="font-body text-body-md text-light-primary-container text-pretty" data-design-text-token="body-md">Vos documents et vos chiffres sont traités avec discrétion et ne sont jamais partagés sans votre accord. Je m&#39;engage au secret professionnel.</p>
+            </div>
+            <a href="../a-propos/APropos.html" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-lg py-gutter-md rounded font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest">
+              <span data-design-text-token="label-md">Découvrir mon parcours</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Pour qui je travaille & Maîtrise des outils -->
+      <section class="py-section-sm md:py-section-lg bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Secteurs accompagnés</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Pour qui je travaille</h2>
+            </div>
+            <p class="lg:col-span-6 font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Chaque organisation a ses propres obligations fiscales, sociales ou de bailleurs. J&#39;adapte mon suivi à votre réalité à N&#39;Djamena.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <a href="../contact/Contact.html" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary" data-design-text-token="label-sm">Entreprises locales</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">PME et commerces</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Concentrez-vous sur votre activité, je m&#39;occupe de vos comptes.</p>
+              </div>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-light-primary" data-design-text-token="label-md">Demander un devis <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></span>
+            </a>
+
+            <a href="../contact/Contact.html" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary" data-design-text-token="label-sm">Secteur associatif</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">ONG, associations et projets</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Des comptes prêts pour vos bailleurs et vos audits.</p>
+              </div>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-light-primary" data-design-text-token="label-md">Demander un devis <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></span>
+            </a>
+
+            <a href="../contact/Contact.html" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary" data-design-text-token="label-sm">Nouvelles activités</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Indépendants et créateurs</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Une comptabilité simple et en règle dès le départ.</p>
+              </div>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-light-primary" data-design-text-token="label-md">Demander un devis <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></span>
+            </a>
+          </div>
+
+          <!-- Bandeau outils Sage -->
+          <div class="bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-1 max-w-xl">
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Maîtrise des outils</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Je travaille sur les outils que vous utilisez déjà, ou je vous aide à les mettre en place.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm rounded-full" data-design-text-token="label-md">Sage Saari</span>
+              <span class="font-label text-label-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm rounded-full" data-design-text-token="label-md">Sage Comptabilité i7</span>
+              <span class="font-label text-label-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm rounded-full" data-design-text-token="label-md">Sage Paie</span>
+              <span class="font-label text-label-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm rounded-full" data-design-text-token="label-md">Sage Gestion commerciale</span>
+              <span class="font-label text-label-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm rounded-full" data-design-text-token="label-md">Excel</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Comment ça se passe (4 étapes numérotées ETL) -->
+      <section id="methode" class="py-section-sm md:py-section-lg bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Méthode</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Comment ça se passe</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <div class="border-t-2 border-light-primary pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">01</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Premier échange</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Vous m&#39;expliquez votre besoin, par WhatsApp ou par téléphone.</p>
+            </div>
+
+            <div class="border-t-2 border-light-primary pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">02</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Devis</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Je vous propose une mission claire, avec un périmètre défini et un prix.</p>
+            </div>
+
+            <div class="border-t-2 border-light-primary pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">03</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Mission</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Je travaille sur vos documents, avec un suivi régulier.</p>
+            </div>
+
+            <div class="border-t-2 border-light-primary pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">04</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Livrables</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Vous recevez vos états, déclarations ou rapports, et je reste disponible pour vos questions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: FAQ & CTA Final -->
+      <section class="py-section-sm md:py-section-lg bg-light-surface">
+        <div class="max-w-4xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Questions fréquentes</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Réponses rapides</h2>
+            </div>
+            <a href="../services/Services.html#faq" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Voir toutes les questions →</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg overflow-hidden">
+              <button type="button" aria-expanded="true" aria-controls="faq-etl-1" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container transition-colors">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Comment obtenir un devis ?</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">expand_less</span>
+              </button>
+              <div id="faq-etl-1" class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-light-outline-variant bg-light-surface-container-lowest">
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Écrivez-moi sur WhatsApp ou via le formulaire en décrivant votre besoin. Le devis est gratuit et sans engagement.</p>
+              </div>
+            </div>
+
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg overflow-hidden">
+              <button type="button" aria-expanded="false" aria-controls="faq-etl-2" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container transition-colors">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Travaillez-vous avec mon logiciel actuel ?</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="faq-etl-2" hidden class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-light-outline-variant bg-light-surface-container-lowest">
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Je maîtrise plusieurs solutions Sage (Saari, Comptabilité i7, Paie, Gestion commerciale). Si vous utilisez un autre outil ou Excel, parlons-en pour voir comment procéder.</p>
+              </div>
+            </div>
+
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg overflow-hidden">
+              <button type="button" aria-expanded="false" aria-controls="faq-etl-3" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container transition-colors">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Mes données sont-elles protégées ?</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="faq-etl-3" hidden class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-light-outline-variant bg-light-surface-container-lowest">
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Oui. Vos documents sont traités avec discrétion et ne sont jamais partagés sans votre accord.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA Final -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-md mt-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Parlons de vos comptes.</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-xl" data-design-text-token="body-md">Décrivez-moi votre besoin, je vous réponds rapidement.</p>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-gutter-md w-full sm:w-auto pt-gutter-xs">
+              <a href="https://wa.me/23568131748?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20votre%20site.%20J%27aimerais%20discuter%20de%20mon%20besoin." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded font-label text-label-lg hover:opacity-95">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Écrire sur WhatsApp</span>
+              </a>
+              <a href="../contact/Contact.html" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-primary border border-light-primary px-gutter-lg py-gutter-md rounded font-label text-label-lg hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Demander un devis gratuit</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 4-Column Corporate Footer (ETL Reference) -->
+    <footer class="bg-gradient-to-br from-light-primary-deep via-light-primary to-light-primary-elevated text-light-on-primary py-section-sm border-t border-white/15">
+      <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-title text-title-lg text-light-on-primary" data-design-text-token="title-lg">TOG Consult</span>
+            <p class="font-body text-body-sm text-light-primary-container text-pretty" data-design-text-token="body-sm">Togyanouba Baringaye — Comptable à N&#39;Djamena, Tchad. Vos documents et vos chiffres restent strictement confidentiels.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary-container pb-1" data-design-text-token="label-sm">Navigation</span>
+            <a href="#top" class="font-body text-body-sm text-light-on-primary hover:underline" data-design-text-token="body-sm">Accueil</a>
+            <a href="../services/Services.html" class="font-body text-body-sm text-light-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Services</a>
+            <a href="../a-propos/APropos.html" class="font-body text-body-sm text-light-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">À propos</a>
+            <a href="../contact/Contact.html" class="font-body text-body-sm text-light-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Contact</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary-container pb-1" data-design-text-token="label-sm">Expertises</span>
+            <a href="../services/Services.html#comptabilite" class="font-body text-body-sm text-light-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Comptabilité sur Sage</a>
+            <a href="../services/Services.html#paie" class="font-body text-body-sm text-light-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Paie et déclarations sociales</a>
+            <a href="../services/Services.html#dsf" class="font-body text-body-sm text-light-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">États financiers et DSF</a>
+            <a href="../services/Services.html#audit" class="font-body text-body-sm text-light-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Appui ONG &amp; Audit</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary-container pb-1" data-design-text-token="label-sm">Nous joindre</span>
+            <span class="font-body text-body-sm text-light-primary-container" data-design-text-token="body-sm">N&#39;Djamena, Tchad</span>
+            <span class="font-body text-body-sm text-light-on-primary tabular-nums" data-design-text-token="body-sm">(235) 68 13 17 48</span>
+            <span class="font-body text-body-sm text-light-primary-container" data-design-text-token="body-sm">toguy.baringaye@gmail.com</span>
+            <span class="font-body text-body-sm text-light-primary-container" data-design-text-token="body-sm">Lundi au vendredi · Sur rendez-vous</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-primary-container" data-design-text-token="label-sm">© 2026 TOG Consult · Togyanouba Baringaye — N&#39;Djamena, Tchad</span>
+          <div class="flex items-center gap-gutter-lg">
+            <a href="../mentions-legales/MentionsLegales.html" class="font-label text-label-sm text-light-primary-container hover:text-light-on-primary" data-design-text-token="label-sm">Mentions légales</a>
+            <a href="../confidentialite/Confidentialite.html" class="font-label text-label-sm text-light-primary-container hover:text-light-on-primary" data-design-text-token="label-sm">Confidentialité</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/23568131748?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20votre%20site.%20J%27aimerais%20discuter%20de%20mon%20besoin." target="_blank" rel="noopener noreferrer" aria-label="Écrire sur WhatsApp" class="fixed bottom-gutter-lg right-gutter-lg z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-light-primary-deep via-light-primary to-light-primary-elevated text-light-on-primary border border-white/20 shadow-[0_8px_24px_-4px_rgba(11,31,58,0.35)] transition-transform duration-state-change ease-state-change hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat</span>
+    </a>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', function () {
+          var isHidden = menu.hasAttribute('hidden');
+          if (isHidden) {
+            menu.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var triggers = document.querySelectorAll('.faq-trigger');
+      triggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('aria-controls');
+          var panel = document.getElementById(targetId);
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!isExpanded));
+          if (panel) {
+            if (isExpanded) {
+              panel.setAttribute('hidden', '');
+            } else {
+              panel.removeAttribute('hidden');
+            }
+          }
+          if (icon) {
+            icon.textContent = isExpanded ? 'expand_more' : 'expand_less';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

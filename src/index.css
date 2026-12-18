@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tog-primary: #0b1f3a;
+  --color-tog-primary-deep: #071529;
+  --color-tog-primary-elevated: #143159;
+  --color-tog-primary-container: #dce6f4;
+  --color-tog-on-primary-container: #08172c;
+  --color-tog-secondary: #4b5563;
+  --color-tog-secondary-container: #f3f4f6;
+  --color-tog-on-secondary-container: #1f2937;
+  --color-tog-background: #fafafa;
+  --color-tog-on-background: #111827;
+  --color-tog-surface: #fafafa;
+  --color-tog-surface-lowest: #ffffff;
+  --color-tog-surface-low: #f4f4f5;
+  --color-tog-surface-container: #eceef0;
+  --color-tog-surface-high: #e2e5e9;
+  --color-tog-outline: #6b7280;
+  --color-tog-outline-variant: #e5e7eb;
+  --color-tog-success: #1b6847;
+  --color-tog-warning: #956715;
+  --color-tog-error: #ba1a1a;
+
+  --font-display: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-headline: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-title: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-label: "Instrument Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-tog-background);
+    color: var(--color-tog-on-background);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

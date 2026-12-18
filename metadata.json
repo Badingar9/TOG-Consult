@@ -1,0 +1,6 @@
+{
+  "name": "TOG Consult",
+  "description": "Comptabilité sur Sage, paie, DSF, états financiers et audit à N'Djamena, Tchad. Togyanouba Baringaye.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
