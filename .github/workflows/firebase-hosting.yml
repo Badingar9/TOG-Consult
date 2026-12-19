@@ -1,0 +1,51 @@
+name: Deploy TOG Consult to Firebase Hosting
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting-deploy
+  cancel-in-progress: true
+
+jobs:
+  build_and_deploy:
+    name: Build & Deploy to Firebase Hosting
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build production bundle
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://tog-consult.badingarpacome.workers.dev' }}
+        run: npm run build
+
+      - name: Verify API URL is embedded in bundle
+        env:
+          API_URL: ${{ vars.VITE_API_BASE_URL || 'https://tog-consult.badingarpacome.workers.dev' }}
+        run: |
+          HOST=$(node -e "console.log(new URL(process.env.API_URL).host)")
+          grep -rq "$HOST" dist/assets/ || { echo "Error: API host $HOST not found in dist/assets"; exit 1; }
+
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: gen-lang-client-0907657788
