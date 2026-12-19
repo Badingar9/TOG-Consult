@@ -1,0 +1,15 @@
+name = "tog-consult-api"
+main = "src/index.ts"
+compatibility_date = "2026-04-01"
+
+[vars]
+# Liste des origines autorisées (séparées par des virgules).
+# Ajoutez ici votre domaine personnalisé si vous en avez un (ex: https://togconsult.td).
+ALLOWED_ORIGINS = "https://gen-lang-client-0907657788.web.app,https://gen-lang-client-0907657788.firebaseapp.com"
+APP_URL = "https://gen-lang-client-0907657788.web.app"
+ADMIN_NOTIFICATION_EMAIL = "badingarpacome@gmail.com"
+EMAIL_FROM = "TOG Consult <onboarding@resend.dev>"
+
+# Secrets à configurer via Wrangler (NE JAMAIS mettre vos vraies clés ici) :
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put RESEND_API_KEY

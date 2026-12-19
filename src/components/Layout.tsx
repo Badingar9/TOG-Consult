@@ -246,9 +246,14 @@ export function Layout({ currentRoute, onNavigate, children }: LayoutProps) {
           </div>
 
           <div className="pt-5 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <span className="font-label text-[12px] leading-4 font-medium text-[#DCE6F4]">
-              © 2026 {SITE_INFO.brand} · {SITE_INFO.owner} — {SITE_INFO.location}
-            </span>
+            <div className="flex flex-col gap-1">
+              <span className="font-label text-[12px] leading-4 font-medium text-[#DCE6F4]">
+                © 2026 {SITE_INFO.brand} · {SITE_INFO.owner} — {SITE_INFO.location}
+              </span>
+              <span className="font-label text-[11px] leading-4 text-[#DCE6F4]/80">
+                Powered by <span className="font-semibold text-white">Tech Service Tchad</span>
+              </span>
+            </div>
             <div className="flex flex-wrap items-center gap-6">
               <button
                 type="button"

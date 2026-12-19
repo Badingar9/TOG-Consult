@@ -6,7 +6,11 @@ import {
   type FormEvent,
   type ChangeEvent,
 } from 'react';
-import { onAuthStateChanged, type User } from 'firebase/auth';
+import {
+  onAuthStateChanged,
+  type MultiFactorResolver,
+  type User,
+} from 'firebase/auth';
 import {
   LogOut,
   Plus,
@@ -22,6 +26,8 @@ import {
   AlertCircle,
   CheckCircle2,
   ShieldAlert,
+  ShieldCheck,
+  KeyRound,
   ArrowLeft,
   Save,
   Bold,
@@ -33,11 +39,17 @@ import {
 } from 'lucide-react';
 import {
   auth,
-  BOOTSTRAPPED_ADMIN_EMAIL,
   checkIsAdmin,
   signInAdminWithGoogle,
   signOutAdmin,
   generateSlug,
+  isMfaRequiredError,
+  getMfaResolverFromError,
+  getTotpHintsFromResolver,
+  resolveTotpSignIn,
+  getEnrolledMfaFactors,
+  getAuthErrorMessageFr,
+  isValidTotpCode,
 } from '../lib/firebase';
 import {
   listQuoteRequests,
@@ -70,6 +82,7 @@ import {
 } from '../data/siteContent';
 import { ArticleBody } from '../components/ArticleBody';
 import { SafeImage } from '../components/SafeImage';
+import { AdminMfaPanel } from '../components/AdminMfaPanel';
 import {
   uploadBlogCoverImage,
   type UploadedImageResult,
@@ -98,12 +111,30 @@ function sanitizePhoneForWhatsApp(phone: string): string {
   return phone.replace(/[^\d]/g, '');
 }
 
+function sanitizePhoneForTel(phone: string): string {
+  return phone.replace(/[^\d+]/g, '');
+}
+
+function isSafeEmailForMailto(email: string): boolean {
+  return /^[^\s@?&#<>"]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email.trim());
+}
+
 export function AdminPage({ onNavigate }: AdminPageProps) {
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [signingIn, setSigningIn] = useState(false);
+
+  // MFA sign-in challenge & enrollment panel state
+  const [mfaResolver, setMfaResolver] = useState<MultiFactorResolver | null>(
+    null,
+  );
+  const [mfaHintUid, setMfaHintUid] = useState<string | null>(null);
+  const [mfaCode, setMfaCode] = useState('');
+  const [mfaVerifying, setMfaVerifying] = useState(false);
+  const [showMfaPanel, setShowMfaPanel] = useState(false);
+  const [mfaFactorCount, setMfaFactorCount] = useState(0);
 
   const [activeTab, setActiveTab] = useState<AdminTab>('devis');
   const [loadingData, setLoadingData] = useState(false);
@@ -193,8 +224,14 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       if (nextUser) {
         const ok = await checkIsAdmin(nextUser);
         setIsAdmin(ok);
+        setMfaFactorCount(getEnrolledMfaFactors(nextUser).length);
+        setMfaResolver(null);
+        setMfaHintUid(null);
+        setMfaCode('');
       } else {
         setIsAdmin(false);
+        setMfaFactorCount(0);
+        setShowMfaPanel(false);
       }
       setAuthReady(true);
     });
@@ -275,14 +312,58 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     setSigningIn(true);
     try {
       await signInAdminWithGoogle();
+      setMfaResolver(null);
+      setMfaHintUid(null);
+      setMfaCode('');
     } catch (err) {
-      console.error(err);
-      setAuthError(
-        "La connexion Google a été annulée ou a échoué. Vérifiez que les popups sont autorisées.",
-      );
+      if (isMfaRequiredError(err)) {
+        const resolver = getMfaResolverFromError(err);
+        const totpHints = getTotpHintsFromResolver(resolver);
+        if (totpHints.length === 0) {
+          setAuthError(
+            "Ce compte exige un second facteur non pris en charge par cette interface. Utilisez une application d'authentification TOTP.",
+          );
+          return;
+        }
+        setMfaResolver(resolver);
+        setMfaHintUid(totpHints[0].uid);
+        setMfaCode('');
+        return;
+      }
+      setAuthError(getAuthErrorMessageFr(err));
     } finally {
       setSigningIn(false);
     }
+  };
+
+  const handleVerifyMfa = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!mfaResolver || !mfaHintUid) return;
+    const cleaned = mfaCode.replace(/\s+/g, '');
+    if (!isValidTotpCode(cleaned)) {
+      setAuthError('Veuillez saisir les 6 chiffres affichés dans votre application.');
+      return;
+    }
+
+    setAuthError(null);
+    setMfaVerifying(true);
+    try {
+      await resolveTotpSignIn(mfaResolver, mfaHintUid, cleaned);
+      setMfaResolver(null);
+      setMfaHintUid(null);
+      setMfaCode('');
+    } catch (err) {
+      setAuthError(getAuthErrorMessageFr(err));
+    } finally {
+      setMfaVerifying(false);
+    }
+  };
+
+  const handleCancelMfa = () => {
+    setMfaResolver(null);
+    setMfaHintUid(null);
+    setMfaCode('');
+    setAuthError(null);
   };
 
   const handleSignOut = async () => {
@@ -291,6 +372,10 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     setPosts([]);
     setSelectedQuoteId(null);
     setEditingPostId(null);
+    setShowMfaPanel(false);
+    setMfaResolver(null);
+    setMfaHintUid(null);
+    setMfaCode('');
   };
 
   const handleSaveQuote = async () => {
@@ -564,14 +649,19 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
           </div>
           <div className="flex flex-col gap-2">
             <span className="font-label text-[12px] font-semibold uppercase tracking-[0.8px] text-[#0B1F3A]">
-              Espace administration
+              {mfaResolver
+                ? 'Vérification en 2 étapes'
+                : 'Espace administration'}
             </span>
             <h1 className="font-headline text-[30px] leading-[38px] font-semibold text-[#111827]">
-              Connexion administrateur
+              {mfaResolver
+                ? 'Code de sécurité MFA'
+                : 'Connexion administrateur'}
             </h1>
             <p className="font-body text-[15px] leading-6 text-[#4B5563]">
-              Connectez-vous avec votre compte Google administrateur pour
-              consulter les demandes de devis et gérer les articles du blog.
+              {mfaResolver
+                ? "Saisissez le code à 6 chiffres affiché dans votre application d'authentification (Google Authenticator, Authy, Microsoft Authenticator)."
+                : 'Connectez-vous avec votre compte Google administrateur pour consulter les demandes de devis et gérer les articles du blog.'}
             </p>
           </div>
 
@@ -588,17 +678,101 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             </div>
           )}
 
-          <button
-            type="button"
-            disabled={signingIn}
-            onClick={handleSignIn}
-            className="w-full inline-flex items-center justify-center gap-2.5 bg-[#0B1F3A] text-white px-5 py-3 rounded font-label text-[15px] font-semibold hover:bg-[#143159] transition-colors cursor-pointer disabled:opacity-60"
-          >
-            {signingIn && (
-              <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-            )}
-            <span>Se connecter avec Google</span>
-          </button>
+          {mfaResolver ? (
+            <form onSubmit={handleVerifyMfa} className="flex flex-col gap-4">
+              {getTotpHintsFromResolver(mfaResolver).length > 1 && (
+                <div className="flex flex-col gap-1">
+                  <label
+                    htmlFor="mfa-hint-select"
+                    className="text-[13px] font-medium text-[#374151]"
+                  >
+                    Appareil d'authentification
+                  </label>
+                  <select
+                    id="mfa-hint-select"
+                    value={mfaHintUid ?? ''}
+                    onChange={(e) => setMfaHintUid(e.target.value)}
+                    className="w-full rounded-md border border-[#D1D5DB] bg-white px-3 py-2.5 text-[14px] text-[#111827] focus:border-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#0B1F3A]/15"
+                  >
+                    {getTotpHintsFromResolver(mfaResolver).map((hint) => (
+                      <option key={hint.uid} value={hint.uid}>
+                        {hint.displayName || "Application d'authentification"}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="mfa-login-code"
+                  className="text-[13px] font-semibold text-[#111827]"
+                >
+                  Code à 6 chiffres
+                </label>
+                <div className="relative">
+                  <KeyRound
+                    className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="mfa-login-code"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    autoFocus
+                    maxLength={6}
+                    pattern="\d{6}"
+                    required
+                    value={mfaCode}
+                    onChange={(e) =>
+                      setMfaCode(
+                        e.target.value.replace(/[^\d]/g, '').slice(0, 6),
+                      )
+                    }
+                    placeholder="000000"
+                    className="w-full rounded-md border border-[#D1D5DB] bg-white pl-10 pr-4 py-3 text-[20px] tracking-[0.3em] font-semibold text-[#0B1F3A] tabular-nums focus:border-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#0B1F3A]/15"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={mfaVerifying || mfaCode.length !== 6}
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#0B1F3A] text-white px-5 py-3 rounded font-label text-[15px] font-semibold hover:bg-[#143159] transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {mfaVerifying ? (
+                  <Loader2
+                    className="w-4 h-4 animate-spin"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                )}
+                <span>Vérifier et se connecter</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCancelMfa}
+                className="w-full text-[13px] font-medium text-[#4B5563] hover:text-[#111827] py-1 cursor-pointer"
+              >
+                Annuler et utiliser un autre compte
+              </button>
+            </form>
+          ) : (
+            <button
+              type="button"
+              disabled={signingIn}
+              onClick={handleSignIn}
+              className="w-full inline-flex items-center justify-center gap-2.5 bg-[#0B1F3A] text-white px-5 py-3 rounded font-label text-[15px] font-semibold hover:bg-[#143159] transition-colors cursor-pointer disabled:opacity-60"
+            >
+              {signingIn && (
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+              )}
+              <span>Se connecter avec Google</span>
+            </button>
+          )}
 
           <p className="text-[12px] leading-5 text-[#4B5563] text-center">
             Accès strictement réservé à l'administrateur TOG Consult.
@@ -624,8 +798,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             <p className="text-[14px] leading-6 text-[#4B5563]">
               Le compte{' '}
               <strong className="text-[#111827]">{user.email}</strong> n'est pas
-              habilité à accéder à l'espace administrateur (réservé à{' '}
-              {BOOTSTRAPPED_ADMIN_EMAIL} ou aux comptes autorisés).
+              habilité à accéder à l'espace administrateur.
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -666,6 +839,20 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
+              onClick={() => setShowMfaPanel(true)}
+              className={`inline-flex items-center gap-2 border px-4 py-2 rounded font-label text-[13px] font-semibold transition-colors cursor-pointer ${
+                mfaFactorCount > 0
+                  ? 'bg-[#1B6847]/25 text-white border-[#34D399]/40 hover:bg-[#1B6847]/40'
+                  : 'bg-white/10 text-white border-white/25 hover:bg-white/20'
+              }`}
+            >
+              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+              <span>
+                {mfaFactorCount > 0 ? 'MFA active' : 'Sécurité 2FA'}
+              </span>
+            </button>
+            <button
+              type="button"
               onClick={() => void loadAllAdminData()}
               disabled={loadingData}
               className="inline-flex items-center gap-2 bg-white/10 text-white border border-white/25 px-4 py-2 rounded font-label text-[13px] font-semibold hover:bg-white/20 transition-colors cursor-pointer disabled:opacity-60"
@@ -687,6 +874,15 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
           </div>
         </div>
       </section>
+
+      {showMfaPanel && user && (
+        <AdminMfaPanel
+          user={user}
+          onClose={() => setShowMfaPanel(false)}
+          onFactorsChanged={(count) => setMfaFactorCount(count)}
+          onNotify={notify}
+        />
+      )}
 
       <div className="max-w-6xl mx-auto px-6 pt-8 flex flex-col gap-8">
         {/* Notifications */}
@@ -929,28 +1125,48 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                         </span>
                         <div className="flex flex-col gap-1">
                           {selectedQuote.phone && (
-                            <a
-                              href={`tel:${selectedQuote.phone}`}
-                              className="inline-flex items-center gap-1.5 text-[#0B1F3A] font-medium hover:underline tabular-nums"
-                            >
-                              <Phone
-                                className="w-3.5 h-3.5"
-                                aria-hidden="true"
-                              />
-                              {selectedQuote.phone}
-                            </a>
+                            sanitizePhoneForTel(selectedQuote.phone) ? (
+                              <a
+                                href={`tel:${sanitizePhoneForTel(selectedQuote.phone)}`}
+                                className="inline-flex items-center gap-1.5 text-[#0B1F3A] font-medium hover:underline tabular-nums"
+                              >
+                                <Phone
+                                  className="w-3.5 h-3.5"
+                                  aria-hidden="true"
+                                />
+                                {selectedQuote.phone}
+                              </a>
+                            ) : (
+                              <span className="inline-flex items-center gap-1.5 text-[#111827] font-medium tabular-nums">
+                                <Phone
+                                  className="w-3.5 h-3.5"
+                                  aria-hidden="true"
+                                />
+                                {selectedQuote.phone}
+                              </span>
+                            )
                           )}
                           {selectedQuote.email && (
-                            <a
-                              href={`mailto:${selectedQuote.email}`}
-                              className="inline-flex items-center gap-1.5 text-[#0B1F3A] font-medium hover:underline break-all"
-                            >
-                              <Mail
-                                className="w-3.5 h-3.5"
-                                aria-hidden="true"
-                              />
-                              {selectedQuote.email}
-                            </a>
+                            isSafeEmailForMailto(selectedQuote.email) ? (
+                              <a
+                                href={`mailto:${selectedQuote.email.trim()}`}
+                                className="inline-flex items-center gap-1.5 text-[#0B1F3A] font-medium hover:underline break-all"
+                              >
+                                <Mail
+                                  className="w-3.5 h-3.5"
+                                  aria-hidden="true"
+                                />
+                                {selectedQuote.email}
+                              </a>
+                            ) : (
+                              <span className="inline-flex items-center gap-1.5 text-[#111827] font-medium break-all">
+                                <Mail
+                                  className="w-3.5 h-3.5"
+                                  aria-hidden="true"
+                                />
+                                {selectedQuote.email}
+                              </span>
+                            )
                           )}
                         </div>
                       </div>
@@ -981,15 +1197,16 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                           <span>Répondre sur WhatsApp</span>
                         </a>
                       )}
-                      {selectedQuote.email && (
-                        <a
-                          href={`mailto:${selectedQuote.email}?subject=${encodeURIComponent(`Votre demande de devis — ${selectedQuote.service}`)}`}
-                          className="inline-flex items-center gap-2 bg-white text-[#0B1F3A] border border-[#0B1F3A] px-4 py-2 rounded font-label text-[13px] font-semibold hover:bg-[#DCE6F4] transition-colors"
-                        >
-                          <Mail className="w-4 h-4" aria-hidden="true" />
-                          <span>Répondre par e-mail</span>
-                        </a>
-                      )}
+                      {selectedQuote.email &&
+                        isSafeEmailForMailto(selectedQuote.email) && (
+                          <a
+                            href={`mailto:${selectedQuote.email.trim()}?subject=${encodeURIComponent(`Votre demande de devis — ${selectedQuote.service}`)}`}
+                            className="inline-flex items-center gap-2 bg-white text-[#0B1F3A] border border-[#0B1F3A] px-4 py-2 rounded font-label text-[13px] font-semibold hover:bg-[#DCE6F4] transition-colors"
+                          >
+                            <Mail className="w-4 h-4" aria-hidden="true" />
+                            <span>Répondre par e-mail</span>
+                          </a>
+                        )}
                     </div>
 
                     {/* Status & Notes Form */}

@@ -25,7 +25,9 @@ service cloud.firestore {
         && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
         && data.organization is string && data.organization.size() <= 140
         && data.email is string && data.email.size() <= 160
+        && (data.email == '' || data.email.matches('^[^\\s@?&#<>"]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'))
         && data.phone is string && data.phone.size() <= 40
+        && (data.phone == '' || data.phone.matches('^[0-9+()\\s.-]{8,40}$'))
         && (data.email.size() > 0 || data.phone.size() > 0)
         && data.sector is string && data.sector.size() >= 2 && data.sector.size() <= 80
         && data['service'] is string && data['service'].size() >= 2 && data['service'].size() <= 100
@@ -39,6 +41,7 @@ service cloud.firestore {
     function isValidBlogData(data) {
       return data.title is string && data.title.size() >= 3 && data.title.size() <= 160
         && data.slug is string && data.slug.size() >= 3 && data.slug.size() <= 140
+        && data.slug.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
         && data.category is string && data.category.size() >= 2 && data.category.size() <= 60
         && data.targetAudience is string && data.targetAudience.size() >= 2 && data.targetAudience.size() <= 100
         && data.excerpt is string && data.excerpt.size() >= 10 && data.excerpt.size() <= 420

@@ -17,6 +17,7 @@ import {
   buildWhatsAppUrl,
 } from '../data/siteContent';
 import { createQuoteRequest, FIELD_LIMITS } from '../lib/firestoreService';
+import { buildApiUrl } from '../lib/apiConfig';
 
 interface SavedInquiry {
   id: string;
@@ -106,6 +107,22 @@ export function ContactPage({ prefill }: ContactPageProps) {
         service,
         message,
       });
+
+      // Fire-and-forget admin email summary (never blocks client confirmation)
+      void fetch(buildApiUrl('/api/notify-quote'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          referenceId: id,
+          fullName: fullName.trim(),
+          organization: organization.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          sector,
+          service,
+          message: message.trim(),
+        }),
+      }).catch(() => {});
 
       setSubmittedInquiry({
         id,

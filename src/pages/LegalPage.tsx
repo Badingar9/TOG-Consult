@@ -34,12 +34,19 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
           <div className="flex flex-col gap-6 text-[16px] leading-7 text-[#4B5563]">
             <section className="flex flex-col gap-2">
               <h2 className="font-title text-[20px] font-semibold text-[#111827]">
-                Éditeur du site
+                Éditeur et propriétaire du site
               </h2>
               <p>
-                Le présent site est édité par <strong>{SITE_INFO.brand}</strong>,
-                représenté par <strong>{SITE_INFO.owner}</strong>, comptable
-                exerçant à {SITE_INFO.location}.
+                Le présent site est édité et conçu techniquement par{' '}
+                <strong>Tech Service Tchad</strong>, une équipe de développeurs
+                freelances.
+              </p>
+              <p>
+                Cependant, le site, son exploitation et l'ensemble de ses
+                contenus appartiennent exclusivement et en totalité à{' '}
+                <strong>{SITE_INFO.brand}</strong>, représenté par{' '}
+                <strong>{SITE_INFO.owner}</strong>, comptable exerçant à{' '}
+                {SITE_INFO.location}, qui en détient tous les droits.
               </p>
               <p>
                 Téléphone :{' '}
@@ -66,9 +73,11 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                 Propriété intellectuelle
               </h2>
               <p>
-                Les textes, visuels, structure et éléments graphiques de ce site
-                sont la propriété de {SITE_INFO.brand}. Toute reproduction sans
-                autorisation préalable est interdite.
+                Les textes, visuels, logo, structure et éléments graphiques de
+                ce site sont la propriété exclusive de {SITE_INFO.brand}, qui
+                jouit de la totalité des droits afférents. Toute reproduction,
+                représentation ou utilisation sans autorisation préalable de{' '}
+                {SITE_INFO.brand} est interdite.
               </p>
             </section>
           </div>
@@ -89,14 +98,23 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
 
             <section className="flex flex-col gap-2">
               <h2 className="font-title text-[20px] font-semibold text-[#111827]">
-                Données du formulaire de contact
+                Données du formulaire de contact et assistant IA
               </h2>
               <p>
                 Les informations saisies dans le formulaire de demande de devis
                 (nom, organisation, téléphone, e-mail et description du besoin)
-                sont conservées uniquement sur votre navigateur afin de vous
-                permettre de transmettre votre message via WhatsApp ou par
-                e-mail. Aucun tracking publicitaire n'est utilisé.
+                sont enregistrées de façon sécurisée dans notre base de données
+                Google Firebase Firestore afin de traiter votre demande (et
+                peuvent déclencher un e-mail récapitulatif vers
+                l'administrateur). Seul l'administrateur habilité peut consulter
+                ces demandes.
+              </p>
+              <p>
+                Les messages envoyés dans l'assistant IA sont transmis au
+                service d'intelligence artificielle pour formuler une réponse :
+                ne partagez jamais de mots de passe, de données bancaires ou de
+                pièces comptables confidentielles dans le chat. Aucun traceur
+                publicitaire n'est utilisé.
               </p>
             </section>
 

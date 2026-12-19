@@ -20,6 +20,7 @@ import {
   buildWhatsAppUrl,
   type PageRoute,
 } from '../data/siteContent';
+import { buildApiUrl } from '../lib/apiConfig';
 
 interface ChatMessage {
   id: string;
@@ -141,7 +142,7 @@ export function AiAssistantWidget({ onNavigate }: AiAssistantWidgetProps) {
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/assistant', {
+      const response = await fetch(buildApiUrl('/api/assistant'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
