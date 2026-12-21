@@ -17,7 +17,7 @@ export const ROUTE_SEO_META: Record<PageRoute, Omit<SeoConfig, 'path'>> = {
   accueil: {
     title: "TOG Consult — Comptabilité, Paie, DSF & Audit | N'Djamena",
     description:
-      "Cabinet de comptabilité à N'Djamena (Tchad) : tenue sur Sage, paie CNPS, DSF E-Tax, appui aux ONG et préparation d'audit. Demandez un devis gratuit.",
+      "Cabinet de comptabilité à N'Djamena/Tchad : tenue sur Sage, paie CNPS, DSF E-Tax, appui aux ONG et préparation d'audit. Demandez un devis gratuit.",
     ogType: 'website',
   },
   services: {
