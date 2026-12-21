@@ -8,6 +8,7 @@ import { BlogPage } from './pages/BlogPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminPage } from './pages/AdminPage';
 import { LegalPage } from './pages/LegalPage';
+import { applySeoMeta, ROUTE_SEO_META } from './lib/seo';
 import type { PageRoute } from './data/siteContent';
 
 const VALID_ROUTES: PageRoute[] = [
@@ -21,18 +22,60 @@ const VALID_ROUTES: PageRoute[] = [
   'confidentialite',
 ];
 
-function parseHash(): { route: PageRoute; sectionId?: string } {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim();
-  if (!raw) return { route: 'accueil' };
-  const [routePart, sectionPart] = raw.split('/');
-  if (VALID_ROUTES.includes(routePart as PageRoute)) {
-    return { route: routePart as PageRoute, sectionId: sectionPart };
+function buildRoutePath(route: PageRoute, sectionId?: string): string {
+  if (route === 'accueil') return '/';
+  if (route === 'blog' && sectionId) {
+    return `/blog/${encodeURIComponent(sectionId)}`;
   }
+  return `/${route}`;
+}
+
+function parseLocation(): {
+  route: PageRoute;
+  sectionId?: string;
+  upgradedFromHash?: string;
+} {
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  const rawHash = window.location.hash.replace(/^#\/?/, '').trim();
+
+  // First check clean URL paths (e.g. /services, /blog/mon-article, /admin)
+  if (pathname !== '/') {
+    const segments = pathname.slice(1).split('/').filter(Boolean);
+    const routePart = segments[0];
+    if (VALID_ROUTES.includes(routePart as PageRoute)) {
+      const route = routePart as PageRoute;
+      if (route === 'blog' && segments[1]) {
+        return { route, sectionId: decodeURIComponent(segments[1]) };
+      }
+      if (route === 'services' && rawHash) {
+        return { route, sectionId: rawHash };
+      }
+      return { route, sectionId: undefined };
+    }
+  }
+
+  // Backward compatibility for legacy hash links (e.g. #admin, #services/dsf, #blog/slug)
+  if (rawHash) {
+    const [routePart, sectionPart] = rawHash.split('/');
+    if (VALID_ROUTES.includes(routePart as PageRoute)) {
+      const route = routePart as PageRoute;
+      const cleanPath =
+        route === 'services' && sectionPart
+          ? `/services#${sectionPart}`
+          : buildRoutePath(route, sectionPart);
+      return {
+        route,
+        sectionId: sectionPart,
+        upgradedFromHash: cleanPath,
+      };
+    }
+  }
+
   return { route: 'accueil' };
 }
 
 export default function App() {
-  const initial = parseHash();
+  const initial = parseLocation();
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(initial.route);
   const [sectionId, setSectionId] = useState<string | undefined>(
     initial.sectionId,
@@ -41,17 +84,37 @@ export default function App() {
     { sector?: string; service?: string } | undefined
   >(undefined);
 
+  // Normalize legacy #route URLs into clean History API paths on initial load
   useEffect(() => {
-    const onHashChange = () => {
-      const next = parseHash();
+    const parsed = parseLocation();
+    if (parsed.upgradedFromHash) {
+      window.history.replaceState(null, '', parsed.upgradedFromHash);
+    }
+  }, []);
+
+  // Update dynamic <title>, meta description, canonical URL, OpenGraph, and robots tag per route
+  useEffect(() => {
+    // Individual blog articles manage their own title/description/JSON-LD inside BlogPage
+    if (currentRoute === 'blog' && sectionId) return;
+    const meta = ROUTE_SEO_META[currentRoute];
+    applySeoMeta({
+      ...meta,
+      path: buildRoutePath(currentRoute),
+      jsonLd: null,
+    });
+  }, [currentRoute, sectionId]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = parseLocation();
       setCurrentRoute(next.route);
       setSectionId(next.sectionId);
       if (!next.sectionId) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const handleNavigate = useCallback(
@@ -64,14 +127,14 @@ export default function App() {
       setSectionId(nextSectionId);
       setContactPrefill(prefill);
 
-      const nextHash =
-        route === 'accueil'
-          ? '#accueil'
-          : nextSectionId
-            ? `#${route}/${nextSectionId}`
-            : `#${route}`;
-      if (window.location.hash !== nextHash) {
-        window.history.pushState(null, '', nextHash);
+      const nextUrl =
+        route === 'services' && nextSectionId
+          ? `/services#${nextSectionId}`
+          : buildRoutePath(route, nextSectionId);
+      const currentFull =
+        window.location.pathname + window.location.hash;
+      if (currentFull !== nextUrl) {
+        window.history.pushState(null, '', nextUrl);
       }
 
       if (!nextSectionId || route === 'blog') {

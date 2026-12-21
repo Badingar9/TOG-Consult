@@ -20,6 +20,7 @@ import {
 } from '../data/siteContent';
 import { SafeImage } from '../components/SafeImage';
 import { ArticleBody } from '../components/ArticleBody';
+import { applySeoMeta, DEFAULT_OG_IMAGE_PATH } from '../lib/seo';
 
 interface BlogPageProps {
   initialSlug?: string;
@@ -90,6 +91,66 @@ export function BlogPage({ initialSlug, onNavigate }: BlogPageProps) {
       activeSlug ? posts.find((p) => p.slug === activeSlug) ?? null : null,
     [posts, activeSlug],
   );
+
+  // Dynamic article SEO metadata & BlogPosting structured data
+  useEffect(() => {
+    if (!activeSlug || loading) return;
+    if (!activePost) {
+      applySeoMeta({
+        title: 'Article introuvable | Blog TOG Consult',
+        description:
+          "Cet article n'est pas publié ou a été déplacé. Consultez nos guides comptables et fiscaux sur le blog TOG Consult.",
+        path: '/blog',
+        robots: 'noindex, follow',
+        jsonLd: null,
+      });
+      return;
+    }
+
+    const origin =
+      typeof window !== 'undefined' && window.location.origin
+        ? window.location.origin
+        : 'https://gen-lang-client-0907657788.web.app';
+    const articleUrl = `${origin}/blog/${encodeURIComponent(activePost.slug)}`;
+    const safeCover =
+      activePost.coverImageUrl && !activePost.coverImageUrl.startsWith('data:')
+        ? activePost.coverImageUrl
+        : DEFAULT_OG_IMAGE_PATH;
+
+    applySeoMeta({
+      title: `${activePost.title} | TOG Consult`,
+      description: activePost.excerpt.slice(0, 160),
+      path: `/blog/${encodeURIComponent(activePost.slug)}`,
+      ogType: 'article',
+      image: safeCover,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: activePost.title,
+        description: activePost.excerpt,
+        image: safeCover.startsWith('http') ? safeCover : `${origin}${safeCover}`,
+        datePublished: new Date(activePost.createdAtMs).toISOString(),
+        dateModified: new Date(activePost.updatedAtMs).toISOString(),
+        author: {
+          '@type': 'Person',
+          name: activePost.authorName || SITE_INFO.owner,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_INFO.brand,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${origin}/assets/tog-logo-horizontal.png`,
+          },
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': articleUrl,
+        },
+        inLanguage: 'fr',
+      },
+    });
+  }, [activeSlug, activePost, loading]);
 
   // Article Reader View
   if (activeSlug && !loading && activePost) {
