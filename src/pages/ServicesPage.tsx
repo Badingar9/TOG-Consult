@@ -70,7 +70,7 @@ export function ServicesPage({
               Un accompagnement structuré à chaque étape de votre gestion.
             </h1>
             <p className="font-body text-[17px] leading-[27px] text-[#DCE6F4] text-pretty max-w-2xl">
-              Découvrez le détail de mes six domaines d'intervention, les
+              Découvrez le détail de nos sept domaines d'intervention, les
               livrables inclus et les outils utilisés pour sécuriser vos comptes
               et vos obligations.
             </p>

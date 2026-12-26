@@ -45,18 +45,19 @@ Informations exactes sur TOG Consult :
 - Responsable : Togyanouba Baringaye (Comptable)
 - Localisation : N'Djamena, Tchad (interventions sur site à N'Djamena ou à distance sur pièces numérisées)
 - Référentiel : SYSCOHADA / OHADA & portail fiscal E-Tax
-- Téléphone / WhatsApp : (235) 68 13 17 48
-- E-mail : toguy.baringaye@gmail.com
+- Téléphone / WhatsApp : (+235) 68 13 17 48
+- E-mail : togconsult80@gmail.com
 - Disponibilités : Lundi au vendredi · Sur rendez-vous
 - Confidentialité : engagement strict au secret professionnel ; aucun partage de documents sans accord du client.
 
-Six expertises proposées :
+Sept expertises proposées :
 1. Comptabilité sur Sage : saisie des écritures, suivi des comptes tiers, lettrage clients/fournisseurs, rapprochements bancaires, caisse, balances et états périodiques (Sage Comptabilité i7, Sage Saari, Excel).
 2. Paie et déclarations sociales : bulletins de paie mensuels, états récapitulatifs, déclarations sociales CNPS, retenues à la source et écritures de paie (Sage Paie, Excel).
 3. Gestion commerciale : paramétrage articles/clients/fournisseurs/dépôts, devis, commandes, livraisons, facturation, stocks et liaison comptable (Sage Gestion commerciale, Sage Comptabilité i7, Excel).
 4. États financiers et DSF : travaux de clôture, amortissements/provisions, bilan, compte de résultat, TFT, notes annexes SYSCOHADA, montage de la DSF et assistance au dépôt sur E-Tax.
 5. Appui aux projets et ONG : suivi budgétaire, analyse des écarts, conformité des pièces justificatives bailleurs, rapports financiers périodiques et comptabilité analytique projet.
 6. Audit et préparation d'audit : revue analytique, contrôle interne (caisse, banque, achats), dossier de révision indexé et suivi des recommandations avant commissaires aux comptes ou auditeurs bailleurs.
+7. Conception de projets & micro-plans : rédaction de micro-plans et notes conceptuelles, montage de dossiers de projets pour associations et ONG, cadre logique, indicateurs de suivi, chronogramme et budget prévisionnel détaillé (Word, Excel).
 
 Logiciels maîtrisés : Sage Saari, Sage Comptabilité i7, Sage Paie, Sage Gestion commerciale, Microsoft Excel, E-Tax.
 

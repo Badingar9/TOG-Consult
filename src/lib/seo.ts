@@ -23,13 +23,13 @@ export const ROUTE_SEO_META: Record<PageRoute, Omit<SeoConfig, 'path'>> = {
   services: {
     title: "Services comptables, Paie, DSF & Audit | TOG Consult N'Djamena",
     description:
-      "Découvrez nos 6 expertises au Tchad : comptabilité sur Sage, paie et CNPS, gestion commerciale, DSF SYSCOHADA sur E-Tax, appui ONG et audit.",
+      "Découvrez nos 7 expertises au Tchad : comptabilité sur Sage, paie et CNPS, gestion commerciale, DSF SYSCOHADA sur E-Tax, appui ONG, audit et conception de projets (micro-plans, associations et ONG).",
     ogType: 'website',
   },
   'a-propos': {
-    title: "À propos de Togyanouba Baringaye | TOG Consult N'Djamena",
+    title: "À propos de TOG Consult | Comptabilité & Audit N'Djamena",
     description:
-      "Comptable basé à N'Djamena maîtrisant Sage Saari, i7, Paie, Gestion commerciale, Excel et E-Tax. Rigueur, confidentialité et accompagnement sur mesure.",
+      "Cabinet comptable basé à N'Djamena maîtrisant Sage Saari, i7, Paie, Gestion commerciale, Excel et E-Tax. Rigueur, confidentialité et accompagnement sur mesure.",
     ogType: 'website',
   },
   blog: {

@@ -62,11 +62,11 @@ export const SITE_INFO = {
   role: 'Comptable',
   location: "N'Djamena, Tchad",
   framework: 'Référentiel OHADA & E-Tax',
-  phoneDisplay: '(235) 68 13 17 48',
+  phoneDisplay: '(+235) 68 13 17 48',
   phoneHref: 'tel:+23568131748',
   whatsappNumber: '23568131748',
-  email: 'toguy.baringaye@gmail.com',
-  emailHref: 'mailto:toguy.baringaye@gmail.com',
+  email: 'togconsult80@gmail.com',
+  emailHref: 'mailto:togconsult80@gmail.com',
   hours: 'Lundi au vendredi · Sur rendez-vous',
   defaultWhatsappMessage:
     "Bonjour, je vous contacte depuis votre site. J'aimerais discuter de mon besoin.",
@@ -98,7 +98,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       'Saisie des écritures, suivi des comptes tiers, rapprochements bancaires, caisse et états périodiques.',
     fullDesc:
-      "J'assure la tenue courante de votre comptabilité générale et auxiliaire conformément au référentiel SYSCOHADA. Chaque pièce justificative est classée, contrôlée et imputée pour garantir des balances fiables à tout moment de l'exercice.",
+      "Nous assurons la tenue courante de votre comptabilité générale et auxiliaire conformément au référentiel SYSCOHADA. Chaque pièce justificative est classée, contrôlée et imputée pour garantir des balances fiables à tout moment de l'exercice.",
     category: 'comptabilite-fiscalite',
     categoryLabel: 'Comptabilité & Fiscalité',
     deliverables: [
@@ -117,7 +117,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       'Bulletins de paie, états de paie et déclarations sociales préparés dans les délais avec Sage Paie.',
     fullDesc:
-      "De l'intégration des variables mensuelles à l'édition des bulletins conformes à la législation sociale tchadienne, je sécurise le traitement de votre paie et la préparation de vos obligations sociales et fiscales sur salaires.",
+      "De l'intégration des variables mensuelles à l'édition des bulletins conformes à la législation sociale tchadienne, nous sécurisons le traitement de votre paie et la préparation de vos obligations sociales et fiscales sur salaires.",
     category: 'paie-social',
     categoryLabel: 'Paie & Social',
     deliverables: [
@@ -136,7 +136,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       'Paramétrage de Sage Gestion commerciale, facturation, achats et contrôle des stocks.',
     fullDesc:
-      'Je structure et paramètre votre chaîne commerciale dans Sage afin de fluidifier vos devis, commandes, bons de livraison, factures et suivis de stocks tout en assurant une liaison propre avec la comptabilité.',
+      'Nous structurons et paramétrons votre chaîne commerciale dans Sage afin de fluidifier vos devis, commandes, bons de livraison, factures et suivis de stocks tout en assurant une liaison propre avec la comptabilité.',
     category: 'comptabilite-fiscalite',
     categoryLabel: 'Comptabilité & Fiscalité',
     deliverables: [
@@ -155,7 +155,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       "États financiers de fin d'exercice, établissement de la DSF et déclarations sur E-Tax.",
     fullDesc:
-      "À la clôture de l'exercice, j'effectue les travaux d'inventaire, d'amortissement et de régularisation pour produire des états financiers conformes SYSCOHADA et accompagner le dépôt de votre Déclaration Statistique et Fiscale sur la plateforme E-Tax.",
+      "À la clôture de l'exercice, nous effectuons les travaux d'inventaire, d'amortissement et de régularisation pour produire des états financiers conformes SYSCOHADA et accompagner le dépôt de votre Déclaration Statistique et Fiscale sur la plateforme E-Tax.",
     category: 'comptabilite-fiscalite',
     categoryLabel: 'Comptabilité & Fiscalité',
     deliverables: [
@@ -174,7 +174,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       'Suivi budgétaire, analyse des écarts, rapports financiers périodiques et conformité des pièces.',
     fullDesc:
-      "Les projets financés par des bailleurs exigent une traçabilité irréprochable. J'accompagne les équipes financières d'associations et d'ONG dans le suivi des lignes budgétaires, la vérification d'éligibilité des dépenses et la production de rapports périodiques lisibles.",
+      "Les projets financés par des bailleurs exigent une traçabilité irréprochable. Nous accompagnons les équipes financières d'associations et d'ONG dans le suivi des lignes budgétaires, la vérification d'éligibilité des dépenses et la production de rapports périodiques lisibles.",
     category: 'ong-audit',
     categoryLabel: 'ONG & Audit',
     deliverables: [
@@ -193,7 +193,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc:
       'Revue des comptes, contrôle interne et constitution des dossiers pour audits internes ou bailleurs.',
     fullDesc:
-      "Avant l'intervention de vos commissaires aux comptes ou auditeurs de bailleurs, j'effectue une revue méthodique de vos cycles comptables, identifie les anomalies potentielles et constitue un dossier justificatif ordonné pour des échanges sereins.",
+      "Avant l'intervention de vos commissaires aux comptes ou auditeurs de bailleurs, nous effectuons une revue méthodique de vos cycles comptables, identifions les anomalies potentielles et constituons un dossier justificatif ordonné pour des échanges sereins.",
     category: 'ong-audit',
     categoryLabel: 'ONG & Audit',
     deliverables: [
@@ -204,6 +204,26 @@ export const SERVICES: ServiceItem[] = [
     ],
     tools: ['Excel', 'Sage Comptabilité i7', 'Sage Saari'],
     idealFor: 'ONG, projets financés, PME en croissance ou en restructuration',
+  },
+  {
+    id: 'conception-projets',
+    number: '07',
+    title: 'Conception de projets & micro-plans',
+    shortDesc:
+      'Élaboration de micro-plans, montage de projets associatifs et ONG, cadre logique et budgets prévisionnels.',
+    fullDesc:
+      "Nous accompagnons les porteurs d'idées, associations et ONG de la définition du besoin jusqu'à la rédaction complète du dossier de financement. Chaque micro-plan ou projet est structuré selon les standards des partenaires techniques et financiers : objectifs mesurables, activités planifiées, chronogramme, cadre logique et budget détaillé.",
+    category: 'ong-audit',
+    categoryLabel: 'ONG & Audit',
+    deliverables: [
+      'Rédaction de micro-plans et notes conceptuelles structurées',
+      'Montage de dossiers de projets pour associations, ONG et bailleurs',
+      'Cadre logique, indicateurs de suivi et chronogramme des activités',
+      'Budget prévisionnel détaillé, plan de financement et viabilité',
+    ],
+    tools: ['Word', 'Excel'],
+    idealFor:
+      'Associations, ONG locales, groupements, entrepreneurs et porteurs de projets',
   },
 ];
 
@@ -305,14 +325,14 @@ export const FAQS: FaqItem[] = [
     id: 'faq-devis',
     question: 'Comment obtenir un devis ?',
     answer:
-      'Écrivez-moi sur WhatsApp ou via le formulaire en décrivant votre besoin. Le devis est gratuit et sans engagement.',
+      'Écrivez-nous sur WhatsApp ou via le formulaire en décrivant votre besoin. Le devis est gratuit et sans engagement.',
     featuredOnHome: true,
   },
   {
     id: 'faq-logiciel',
     question: 'Travaillez-vous avec mon logiciel actuel ?',
     answer:
-      'Je maîtrise plusieurs solutions Sage (Saari, Comptabilité i7, Paie, Gestion commerciale). Si vous utilisez un autre outil ou Excel, parlons-en pour voir comment procéder.',
+      'Nous maîtrisons plusieurs solutions Sage (Saari, Comptabilité i7, Paie, Gestion commerciale). Si vous utilisez un autre outil ou Excel, parlons-en pour voir comment procéder.',
     featuredOnHome: true,
   },
   {
@@ -338,7 +358,7 @@ export const FAQS: FaqItem[] = [
     id: 'faq-bailleurs',
     question: 'Avez-vous l’habitude des exigences des bailleurs de fonds ?',
     answer:
-      'Oui. Le suivi budgétaire, la vérification de conformité des pièces justificatives et la préparation des dossiers d’audit font partie intégrante de mon accompagnement auprès des ONG et projets.',
+      'Oui. Le suivi budgétaire, la vérification de conformité des pièces justificatives et la préparation des dossiers d’audit font partie intégrante de notre accompagnement auprès des ONG et projets.',
   },
 ];
 
@@ -347,6 +367,7 @@ export const FOOTER_EXPERTISE_LINKS = [
   { label: 'Paie et déclarations sociales', serviceId: 'paie' },
   { label: 'États financiers et DSF', serviceId: 'dsf' },
   { label: 'Appui ONG & Audit', serviceId: 'audit' },
+  { label: 'Conception de projets & micro-plans', serviceId: 'conception-projets' },
 ] as const;
 
 export const SECTOR_SELECT_OPTIONS = [
@@ -363,5 +384,6 @@ export const SERVICE_SELECT_OPTIONS = [
   'États financiers et DSF',
   'Appui aux projets et ONG',
   "Audit et préparation d'audit",
+  'Conception de projets & micro-plans',
   'Autre demande / Conseil',
 ] as const;

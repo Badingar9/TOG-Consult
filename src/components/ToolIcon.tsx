@@ -44,6 +44,31 @@ function renderToolSvg(tool: string): {
     };
   }
 
+  if (key.includes('word')) {
+    // Recognizable Microsoft Word layered document + W glyph
+    return {
+      label: 'Icône Microsoft Word',
+      svg: (
+        <svg
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+          className="w-full h-full"
+        >
+          <rect width="32" height="32" rx="6" fill="#185ABD" />
+          <rect x="14" y="6" width="12" height="20" rx="1.5" fill="#2B7CD3" />
+          <rect x="14" y="6" width="12" height="5" rx="1.5" fill="#41A5EE" />
+          <rect x="14" y="16" width="12" height="5" fill="#103F91" />
+          <rect x="6" y="9" width="14" height="14" rx="2" fill="#185ABD" />
+          <path
+            d="M8.8 12.6h1.65l1.1 4.65 1.15-4.65h1.55l1.15 4.65 1.1-4.65h1.65l-1.9 7h-1.65l-1.12-4.35-1.13 4.35H10.7l-1.9-7Z"
+            fill="#FFFFFF"
+          />
+        </svg>
+      ),
+    };
+  }
+
   if (key.includes('e-tax') || key.includes('etax')) {
     // Institutional E-Tax portal emblem (deep navy + tax document & check)
     return {

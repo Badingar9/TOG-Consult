@@ -40,15 +40,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               La rigueur comptable au service des dirigeants et des projets.
             </h1>
             <p className="font-body text-[17px] leading-[27px] text-[#4B5563] text-pretty">
-              Je suis <strong>{SITE_INFO.owner}</strong>, fondateur de{' '}
-              <strong>{SITE_INFO.brand}</strong>. Basé à N'Djamena, j'accompagne
-              les PME, commerces, associations et ONG dans la structuration de
-              leur comptabilité, le suivi de leur paie et la préparation sereine
-              de leurs clôtures et audits.
+              Nous sommes <strong>{SITE_INFO.brand}</strong>. Basés à N'Djamena,
+              nous accompagnons les PME, commerces, associations et ONG dans la
+              structuration de leur comptabilité, le suivi de leur paie et la
+              préparation sereine de leurs clôtures et audits.
             </p>
             <p className="font-body text-[16px] leading-6 text-[#4B5563] text-pretty">
-              Mon approche repose sur une méthode directe et transparente : des
-              écritures justifiées pièce par pièce, le respect strict des
+              Notre approche repose sur une méthode directe et transparente :
+              des écritures justifiées pièce par pièce, le respect strict des
               échéances fiscales (E-Tax) et sociales, et des explications claires
               pour que chaque dirigeant comprenne réellement ses chiffres.
             </p>
@@ -66,7 +65,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 onClick={() => onNavigate('services')}
                 className="inline-flex items-center justify-center gap-2 bg-white text-[#0B1F3A] border border-[#0B1F3A] px-6 py-3 rounded font-label text-[15px] leading-5 font-semibold hover:bg-[#DCE6F4] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span>Voir mes services</span>
+                <span>Voir nos services</span>
               </button>
             </div>
           </div>
@@ -132,8 +131,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               Maîtrise de la suite Sage et d'Excel
             </h2>
             <p className="font-body text-[16px] leading-6 text-[#4B5563] text-pretty">
-              J'interviens directement sur vos bases existantes ou je vous
-              accompagne dans le paramétrage initial de vos outils de gestion.
+              Nous intervenons directement sur vos bases existantes ou nous vous
+              accompagnons dans le paramétrage initial de vos outils de gestion.
             </p>
           </div>
 

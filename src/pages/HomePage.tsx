@@ -92,7 +92,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Mes services
             </span>
             <h2 className="font-headline text-[28px] leading-[36px] md:text-[36px] md:leading-[46px] font-semibold text-[#111827] text-balance">
-              Six expertises, un même niveau d'exigence.
+              Sept expertises, un même niveau d'exigence.
             </h2>
             <p className="font-body text-[16px] leading-6 text-[#4B5563] text-pretty">
               Un accompagnement comptable adapté à votre structure, de la tenue
