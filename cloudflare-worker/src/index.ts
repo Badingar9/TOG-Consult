@@ -534,6 +534,8 @@ async function handleNotifyQuote(
     });
 
     if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      console.error('Resend API rejected email', res.status, errText.slice(0, 300));
       return jsonResponse(
         {
           sent: false,

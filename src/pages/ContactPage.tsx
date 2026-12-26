@@ -200,7 +200,7 @@ export function ContactPage({ prefill }: ContactPageProps) {
               Parlons de votre besoin.
             </h1>
             <p className="font-body text-[17px] leading-[27px] text-[#DCE6F4] text-pretty">
-              Écrivez-moi directement sur WhatsApp ou complétez le formulaire
+              Écrivez-nous directement sur WhatsApp ou complétez le formulaire
               ci-dessous pour recevoir une proposition claire et sans engagement.
             </p>
           </div>
@@ -320,8 +320,8 @@ export function ContactPage({ prefill }: ContactPageProps) {
                       <span className="font-semibold text-[#111827] tabular-nums">
                         {submittedInquiry.id.slice(0, 8).toUpperCase()}
                       </span>
-                      ). Je reviendrai vers vous rapidement. Vous pouvez aussi
-                      me relancer directement sur WhatsApp.
+                      ). Nous reviendrons vers vous rapidement. Vous pouvez aussi
+                      nous relancer directement sur WhatsApp.
                     </p>
                   </div>
                 </div>
