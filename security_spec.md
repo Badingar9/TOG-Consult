@@ -2,7 +2,7 @@
 
 ## 1. Data Invariants
 1. **Default Deny**: Every Firestore path outside explicit rules is denied (`allow read, write: if false`).
-2. **Admin Identity**: An admin is authenticated via Google (`request.auth != null && request.auth.token.email_verified == true`) and either matches the bootstrapped owner email (`badingarpacome@gmail.com`) or exists in `/admins/{uid}`. Clients can never write to `/admins/{uid}`.
+2. **Admin Identity**: An admin is authenticated via Google (`request.auth != null && request.auth.token.email_verified == true`) and either matches the bootstrapped owner email (`toguy.baringaye@gmail.com`) or exists in `/admins/{uid}`. Clients can never write to `/admins/{uid}`.
 3. **Quote Requests PII Isolation (`/quoteRequests/{requestId}`)**:
    - Visitors (authenticated or anonymous) may only `create` a new quote request with `status == 'nouveau'`, `adminNotes == ''`, valid string bounds, at least one contact method (`email` or `phone`), and server timestamps (`request.time`).
    - Only verified admins may `get`, `list`, `update`, or `delete` quote requests.

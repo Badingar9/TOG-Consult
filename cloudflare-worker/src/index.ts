@@ -40,7 +40,7 @@ const NOTIFY_RATE_LIMIT_MAX_REQUESTS = 5;
 const GLOBAL_NOTIFY_WINDOW_MS = 60 * 60_000;
 const GLOBAL_NOTIFY_MAX_REQUESTS = 30;
 
-const DEFAULT_ADMIN_EMAIL = 'badingarpacome@gmail.com';
+const DEFAULT_ADMIN_EMAIL = 'toguy.baringaye@gmail.com';
 const DEFAULT_EMAIL_FROM = 'TOG Consult <onboarding@resend.dev>';
 const EMAIL_REGEX =
   /^[^\s@<>()[\]\\.,;:"]+@[^\s@<>()[\]\\.,;:"]+\.[^\s@<>()[\]\\.,;:"]+$/;

@@ -20,7 +20,7 @@ const MAX_MESSAGE_LENGTH = 1200;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 20;
 
-const DEFAULT_ADMIN_EMAIL = 'badingarpacome@gmail.com';
+const DEFAULT_ADMIN_EMAIL = 'toguy.baringaye@gmail.com';
 const DEFAULT_EMAIL_FROM = 'TOG Consult <onboarding@resend.dev>';
 const NOTIFY_RATE_LIMIT_WINDOW_MS = 10 * 60_000;
 const NOTIFY_RATE_LIMIT_MAX_REQUESTS = 5;
