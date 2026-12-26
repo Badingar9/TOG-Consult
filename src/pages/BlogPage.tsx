@@ -110,7 +110,7 @@ export function BlogPage({ initialSlug, onNavigate }: BlogPageProps) {
     const origin =
       typeof window !== 'undefined' && window.location.origin
         ? window.location.origin
-        : 'https://gen-lang-client-0907657788.web.app';
+        : 'https://togconsult.web.app';
     const articleUrl = `${origin}/blog/${encodeURIComponent(activePost.slug)}`;
     const safeCover =
       activePost.coverImageUrl && !activePost.coverImageUrl.startsWith('data:')

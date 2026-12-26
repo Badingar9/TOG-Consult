@@ -42,10 +42,20 @@ jobs:
           HOST=$(node -e "console.log(new URL(process.env.API_URL).host)")
           grep -rq "$HOST" dist/assets/ || { echo "Error: API host $HOST not found in dist/assets"; exit 1; }
 
-      - name: Deploy to Firebase Hosting
+      - name: Deploy TOG Consult (togconsult.web.app)
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          target: togconsult
+          channelId: live
+          projectId: gen-lang-client-0907657788
+
+      - name: Deploy legacy domain redirect (gen-lang-client-0907657788.web.app -> togconsult.web.app)
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          target: legacy-redirect
           channelId: live
           projectId: gen-lang-client-0907657788

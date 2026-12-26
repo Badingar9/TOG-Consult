@@ -5,8 +5,8 @@ compatibility_date = "2026-04-01"
 [vars]
 # Liste des origines autorisées (séparées par des virgules).
 # Ajoutez ici votre domaine personnalisé si vous en avez un (ex: https://togconsult.td).
-ALLOWED_ORIGINS = "https://gen-lang-client-0907657788.web.app,https://gen-lang-client-0907657788.firebaseapp.com"
-APP_URL = "https://gen-lang-client-0907657788.web.app"
+ALLOWED_ORIGINS = "https://togconsult.web.app,https://togconsult.firebaseapp.com,https://gen-lang-client-0907657788.web.app,https://gen-lang-client-0907657788.firebaseapp.com"
+APP_URL = "https://togconsult.web.app"
 ADMIN_NOTIFICATION_EMAIL = "togconsult80@gmail.com"
 EMAIL_FROM = "TOG Consult <onboarding@resend.dev>"
 

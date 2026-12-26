@@ -1,6 +1,6 @@
 import type { PageRoute } from '../data/siteContent';
 
-export const DEFAULT_PUBLIC_ORIGIN = 'https://gen-lang-client-0907657788.web.app';
+export const DEFAULT_PUBLIC_ORIGIN = 'https://togconsult.web.app';
 export const DEFAULT_OG_IMAGE_PATH = '/assets/og-tog-consult.png';
 
 export interface SeoConfig {
