@@ -267,7 +267,7 @@ export const SECTORS: SectorItem[] = [
     label: 'Entreprises locales',
     title: 'PME et commerces',
     description:
-      "Concentrez-vous sur votre activité, je m'occupe de vos comptes.",
+      "Concentrez-vous sur votre activité, nous nous occupons de vos comptes.",
     preselectedSector: 'PME / Commerce',
   },
   {
@@ -299,24 +299,25 @@ export const PROCESS_STEPS: ProcessStep[] = [
     number: '01',
     title: 'Premier échange',
     description:
-      "Vous m'expliquez votre besoin, par WhatsApp ou par téléphone.",
+      "Vous nous expliquez votre besoin, par WhatsApp ou par téléphone.",
   },
   {
     number: '02',
     title: 'Devis',
     description:
-      'Je vous propose une mission claire, avec un périmètre défini et un prix.',
+      'Nous vous proposons une mission claire, avec un périmètre défini et un prix.',
   },
   {
     number: '03',
     title: 'Mission',
-    description: 'Je travaille sur vos documents, avec un suivi régulier.',
+    description:
+      'Nous travaillons sur vos documents, avec un suivi régulier.',
   },
   {
     number: '04',
     title: 'Livrables',
     description:
-      'Vous recevez vos états, déclarations ou rapports, et je reste disponible pour vos questions.',
+      'Vous recevez vos états, déclarations ou rapports, et nous restons disponibles pour vos questions.',
   },
 ];
 

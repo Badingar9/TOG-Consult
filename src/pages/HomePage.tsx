@@ -53,7 +53,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             <p className="font-body text-[17px] md:text-[18px] leading-[28px] text-[#DCE6F4] text-pretty">
               Comptabilité, paie, DSF et suivi de gestion pour les entreprises
-              et organisations de N'Djamena. Je suis Togyanouba Baringaye,
+              et organisations de N'Djamena. Nous sommes TOG Consult, cabinet
               comptable spécialiste des logiciels Sage.
             </p>
 
@@ -89,7 +89,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           <div className="lg:col-span-5 flex flex-col gap-4 lg:sticky lg:top-28">
             <span className="font-label text-[12px] leading-4 font-semibold uppercase tracking-[0.8px] text-[#0B1F3A]">
-              Mes services
+              Nos services
             </span>
             <h2 className="font-headline text-[28px] leading-[36px] md:text-[36px] md:leading-[46px] font-semibold text-[#111827] text-balance">
               Sept expertises, un même niveau d'exigence.
@@ -105,7 +105,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 onClick={() => onNavigate('services')}
                 className="inline-flex items-center justify-center gap-2 bg-white text-[#0B1F3A] border border-[#0B1F3A] px-5 py-2.5 rounded font-label text-[13px] leading-5 font-semibold transition-colors duration-150 hover:bg-[#DCE6F4] cursor-pointer whitespace-nowrap"
               >
-                <span>Tous mes services</span>
+                <span>Tous nos services</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
@@ -147,7 +147,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="max-w-6xl mx-auto px-6 flex flex-col gap-10">
           <div className="flex flex-col gap-2 max-w-2xl">
             <span className="font-label text-[12px] leading-4 font-medium uppercase tracking-[0.8px] text-[#DCE6F4]">
-              Mes engagements
+              Nos engagements
             </span>
             <h2 className="font-headline text-[28px] leading-[36px] md:text-[36px] md:leading-[46px] font-semibold text-white text-balance">
               Des comptes contrôlés, prêts pour vos décisions.
@@ -185,8 +185,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </h3>
               <p className="font-body text-[16px] leading-6 text-[#DCE6F4] text-pretty">
                 Vos documents et vos chiffres sont traités avec discrétion et ne
-                sont jamais partagés sans votre accord. Je m'engage au secret
-                professionnel.
+                sont jamais partagés sans votre accord. Nous nous engageons au
+                secret professionnel.
               </p>
             </div>
             <button
@@ -194,14 +194,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
               onClick={() => onNavigate('a-propos')}
               className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#F3F4F6] text-[#1F2937] px-6 py-3.5 rounded font-label text-[13px] leading-5 font-semibold transition-colors duration-150 hover:bg-white cursor-pointer whitespace-nowrap"
             >
-              <span>Découvrir mon parcours</span>
+              <span>Découvrir notre parcours</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </button>
           </div>
         </div>
       </section>
 
-      {/* Section 4: Pour qui je travaille & Maîtrise des outils */}
+      {/* Section 4: Pour qui nous travaillons & Maîtrise des outils */}
       <section className="py-14 md:py-20 bg-white border-b border-[#E5E7EB]">
         <div className="max-w-6xl mx-auto px-6 flex flex-col gap-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
@@ -210,12 +210,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Secteurs accompagnés
               </span>
               <h2 className="font-headline text-[28px] leading-[36px] md:text-[36px] md:leading-[46px] font-semibold text-[#111827] text-balance">
-                Pour qui je travaille
+                Pour qui nous travaillons
               </h2>
             </div>
             <p className="lg:col-span-6 font-body text-[16px] leading-6 text-[#4B5563] text-pretty">
               Chaque organisation a ses propres obligations fiscales, sociales
-              ou de bailleurs. J'adapte mon suivi à votre réalité à N'Djamena.
+              ou de bailleurs. Nous adaptons notre suivi à votre réalité à
+              N'Djamena.
             </p>
           </div>
 
@@ -260,8 +261,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Maîtrise des outils
               </h3>
               <p className="font-body text-[14px] leading-5 text-[#4B5563] text-pretty">
-                Je travaille sur les outils que vous utilisez déjà, ou je vous
-                aide à les mettre en place.
+                Nous travaillons sur les outils que vous utilisez déjà, ou nous
+                vous aidons à les mettre en place.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -344,7 +345,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Parlons de vos comptes.
             </h2>
             <p className="font-body text-[16px] leading-6 text-[#4B5563] text-pretty max-w-xl">
-              Décrivez-moi votre besoin, je vous réponds rapidement.
+              Décrivez-nous votre besoin, nous vous répondons rapidement.
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 w-full sm:w-auto pt-2">
               <a

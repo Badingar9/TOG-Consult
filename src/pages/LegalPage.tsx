@@ -39,7 +39,14 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
               <p>
                 Le présent site est édité et conçu techniquement par{' '}
                 <strong>Tech Service Tchad</strong>, une équipe de développeurs
-                freelances.
+                freelances (contact technique :{' '}
+                <a
+                  href="mailto:techservicetchad1@gmail.com"
+                  className="text-[#0B1F3A] underline break-all"
+                >
+                  techservicetchad1@gmail.com
+                </a>
+                ).
               </p>
               <p>
                 Cependant, le site, son exploitation et l'ensemble de ses
@@ -63,8 +70,9 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
               <p>
                 Ce site présente les services d'accompagnement comptable, de
                 paie, de gestion commerciale, d'établissement des états
-                financiers (DSF), d'appui aux ONG et de préparation aux audits
-                proposés par {SITE_INFO.brand} à N'Djamena.
+                financiers (DSF), d'appui aux ONG, de préparation aux audits et
+                de conception de projets (micro-plans, projets d'associations et
+                d'ONG) proposés par {SITE_INFO.brand} à N'Djamena.
               </p>
             </section>
 
